@@ -1,0 +1,702 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+body {
+	margin: 0;
+	padding: 0;
+}
+
+.wpsap-wrapper {
+	position: relative;
+	width: 100%;
+	min-width: 196px;
+	height: auto;
+	--wpsap-player-background: #F4FAFF;
+	--wpsap-player-trackTitle: #191716;
+	--wpsap-player-seekBar-track: #191716;
+	--wpsap-player-seekBar-buffered: #2B2827;
+	--wpsap-player-seekBar-progress: #86AD34;
+	--wpsap-player-seekBar-timestamps: #F4FAFF;
+	--wpsap-player-button-ripple: #86AD34;
+	--wpsap-player-button-default: #191716;
+	--wpsap-player-button-hover: #9DC743;
+	--wpsap-player-button-pressed: #86AD34;
+	--wpsap-player-volumeBar-track: #191716;
+	--wpsap-player-volumeBar-level: #86AD34;
+	--wpsap-player-loader-background: #191716;
+	--wpsap-player-loader-color: #9DC743;
+	--wpsap-playlist-default-background: #191716;
+	--wpsap-playlist-default-color: #F4FAFF;
+	--wpsap-playlist-default-divider: #2B2827;
+	--wpsap-playlist-hover-background: #363230;
+	--wpsap-playlist-hover-color: #F4FAFF;
+	--wpsap-playlist-hover-divider: #413C3A;
+	--wpsap-playlist-current-background: #2B2827;
+	--wpsap-playlist-current-color: #9DC743;
+	--wpsap-playlist-current-divider: #9DC743;
+	--wpsap-playlist-scrollbar-track: #161412;
+	--wpsap-playlist-scrollbar-thumb: #F4FAFF;
+	--wpsap-horizontal-min-height: 144px;
+	--wpsap-vertical-min-height: 177px;
+}
+
+.wpsap-wrapper * {
+	font-family: "Inter", sans-serif;
+	box-sizing: border-box;
+}
+
+.wpsap-player-initialization {
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	gap: 16px;
+	background: var(--wpsap-player-loader-background);
+}
+
+.wpsap-player-initialization.wpsap-horizontal-skin {
+	min-height: var(--wpsap-horizontal-min-height);
+}
+
+.wpsap-player-initialization.wpsap-vertical-skin {
+	min-height: var(--wpsap-vertical-min-height);
+}
+
+.wpsap-player-error {
+	position: relative;
+	width: 100%;
+	height: auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	background: var(--wpsap-player-background);
+}
+
+.wpsap-player-error-heading {
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 20px;
+	text-align: center;
+	color: var(--wpsap-player-trackTitle);
+}
+
+.wpsap-player-error-subheading {
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 14px;
+	opacity: 0.75;
+	text-align: center;
+	color: var(--wpsap-player-trackTitle);
+}
+
+.wpsap-player-error.wpsap-horizontal-skin {
+	min-height: var(--wpsap-horizontal-min-height);
+}
+
+.wpsap-player-error.wpsap-vertical-skin {
+	min-height: var(--wpsap-vertical-min-height);
+}
+
+.wpsap-rounded {
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.wpsap-player-wrapper {
+	position: relative;
+	width: 100%;
+	height: auto;
+	display: grid;
+	grid-template-columns: auto 1fr;
+	grid-template-rows: 1fr;
+	gap: 0;
+	background: var(--wpsap-player-background);
+}
+
+.wpsap-cover-wrapper {
+	position: relative;
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+}
+
+.wpsap-covers-loader {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	background: var(--wpsap-player-loader-background);
+	z-index: 1;
+}
+
+.wpsap-covers-list {
+	position: absolute;
+	width: 100%;
+	height: auto;
+	top: 0;
+	left: 0;
+	transition: all 500ms cubic-bezier(0.15, 0, 0.15, 1);
+	z-index: 2;
+}
+
+.wpsap-covers-list-item {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+}
+
+.wpsap-cover-image {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	z-index: 2;
+	transition: all 1s cubic-bezier(0.15, 0, 0, 1),
+							opacity 500ms linear;
+	transform: scale(3) rotate(-45deg);
+}
+
+.wpsap-covers-list-item.wpsap-cover-current .wpsap-cover-image {
+	transform: scale(1) rotate(0deg);
+}
+
+.wpsap-player-controls {
+	position: relative;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-start;
+	align-items: stretch;
+	gap: 32px;
+	padding: 16px;
+}
+
+/* PLAYER HEADER */
+.wpsap-player-header {
+	position: relative;
+	min-width: 0;
+	width: 100%;
+	height: 16px;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+}
+
+.wpsap-player-current-track {
+	position: relative;
+	width: 100%;
+	height: 16px;
+	text-align: center;
+	color: var(--wpsap-player-trackTitle);
+}
+
+.wpsap-player-current-track span {
+	position: relative;
+	width: 100%;
+	display: block;
+	font-size: 20px;
+	font-weight: 300;
+	line-height: 24px;
+	overflow: hidden;
+	transform: translateY(-3.5px);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.wpsap-player-current-track span b {
+	font-weight: 600;
+}
+
+/* PLAYER BODY */
+.wpsap-player-body {
+	position: relative;
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 16px;
+}
+
+.wpsap-player-button {
+	position: relative;
+	width: 16px;
+	height: 16px;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	flex: 0 0 16px;
+	border: none;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	-webkit-tap-highlight-color: transparent;
+	fill: var(--wpsap-player-button-default);
+	cursor: pointer;
+}
+
+.wpsap-player-button.wpsap-active {
+	fill: var(--wpsap-player-button-pressed);
+}
+
+.wpsap-player-button:hover {
+	fill: var(--wpsap-player-button-hover);
+}
+
+.wpsap-player-button-ripple {
+	position: absolute;
+	width: 32px;
+	height: 32px;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+	background: var(--wpsap-player-button-ripple);
+	opacity: 1;
+	border-radius: 50%;
+	clip-path: circle(0% at 50% 50%);
+	z-index: 1;
+}
+
+.wpsap-player-button-icon,
+.wpsap-pause-button-icon,
+.wpsap-volume-button-icon,
+.wpsap-muted-button-icon,
+.wpsap-playlist-button-icon,
+.wpsap-close-button-icon {
+  display: none;
+}
+
+.wpsap-play-button .wpsap-play-button-icon,
+.wpsap-volume-button .wpsap-volume-button-icon,
+.wpsap-playlist-button .wpsap-playlist-button-icon {
+  display: block;
+}
+
+.wpsap-play-button.wpsap-active .wpsap-play-button-icon,
+.wpsap-volume-button.wpsap-active .wpsap-volume-button-icon,
+.wpsap-playlist-button.wpsap-active .wpsap-playlist-button-icon {
+  display: none;
+}
+
+.wpsap-play-button.wpsap-active .wpsap-pause-button-icon,
+.wpsap-volume-button.wpsap-active .wpsap-muted-button-icon,
+.wpsap-playlist-button.wpsap-active .wpsap-close-button-icon {
+  display: block;
+}
+
+.wpsap-player-seek-bar {
+	position: relative;
+	width: 100%;
+	min-width: 100px;
+	height: 16px;
+	background: var(--wpsap-player-seekBar-track);
+	overflow: hidden;
+	cursor: pointer;
+}
+
+.wpsap-rounded .wpsap-player-seek-bar {
+	border-radius: 4px;
+}
+
+.wpsap-player-seek-bar * {
+	pointer-events: none;
+}
+
+.wpsap-player-buffered {
+	position: absolute;
+	width: 0;
+	height: 100%;
+	top: 0;
+	left: 0;
+	background: var(--wpsap-player-seekBar-buffered);
+	z-index: 1;
+	transition: all 250ms linear;
+}
+
+.wpsap-player-progress {
+	position: absolute;
+	width: 0;
+	height: 100%;
+	top: 0;
+	left: 0;
+	background: var(--wpsap-player-seekBar-progress);
+	z-index: 2;
+}
+
+.wpsap-player-seek-bar-current-time,
+.wpsap-player-seek-bar-duration {
+	position: absolute;
+	top: 4px;
+	height: 8px;
+	font-size: 10px;
+	line-height: 8px;
+	font-weight: 600;
+	color: var(--wpsap-player-seekBar-timestamps);
+	z-index: 3;
+	transition: transform 300ms cubic-bezier(0.5, 0, 0, 1) 100ms;
+}
+
+.wpsap-player-seek-bar-current-time {
+	left: 4px;
+}
+
+.wpsap-player-seek-bar-duration {
+	right: 4px;
+}
+
+/* PLAYER LOADER */
+.wpsap-player-loader {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	font-size: 10px;
+	line-height: 10px;
+	font-weight: 600;
+	background: var(--wpsap-player-loader-background);
+	z-index: 3;
+	transition: opacity 250ms linear 100ms;
+	opacity: 0;
+}
+
+.wpsap-player-loader .wpsap-loader-dot {
+	position: absolute;
+	width: 4px;
+	height: 4px;
+	top: 6px;
+	left: calc(0% - 4px);
+	border-radius: 4px;
+	background: var(--wpsap-player-loader-color);
+}
+
+/* PLAYER FOOTER */
+
+.wpsap-player-footer {
+	position: relative;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+}
+
+.wpsap-player-volume {
+	position: relative;
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	gap: 16px;
+}
+
+.wpsap-player-volume-bar {
+	position: relative;
+	width: 100px;
+	height: 4px;
+	background: var(--wpsap-player-volumeBar-track);
+	cursor: pointer;
+	overflow: hidden;
+}
+
+.wpsap-rounded .wpsap-player-volume-bar {
+	border-radius: 2px;
+}
+
+.wpsap-player-volume-level {
+	position: absolute;
+	width: 0;
+	height: 100%;
+	top: 0;
+	left: 0;
+	background: var(--wpsap-player-volumeBar-level);
+	pointer-events: none;
+}
+
+/* Playlist */
+.wpsap-playlist-wrapper {
+	position: relative;
+	width: 100%;
+	height: auto;
+	overflow: hidden;
+	transition: all 500ms cubic-bezier(0.85, 0, 0.15, 1);
+	height: calc(32px * 5);
+}
+
+.wpsap-playlist-with-scrollbar {
+	display: grid;
+	grid-template: auto / 1fr 0px;
+}
+
+.wpsap-playlist-with-scrollbar:hover {
+	grid-template: auto / 1fr 12px;
+}
+
+.wpsap-playlist {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	-ms-overflow-style: none;
+	overflow: auto;
+	scrollbar-width: none;
+}
+
+.wpsap-playlist::-webkit-scrollbar {
+	display: none;
+}
+
+.wpsap-playlist-item {
+	position: relative;
+	width: 100%;
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: center;
+	background: var(--wpsap-playlist-default-background);
+	box-shadow: inset 0 -1px 0 var(--wpsap-playlist-default-divider);
+	cursor: pointer;
+}
+
+.wpsap-playlist-item-status {
+	position: relative;
+	width: 30px;
+	height: 16px;
+	flex: 0 0 30px;
+}
+
+.wpsap-playlist-item-status-dot {
+	--left: 50%;
+	position: absolute;
+	width: 4px;
+	height: 4px;
+	top: 50%;
+	left: var(--left);
+	transform: translate(-50%, -50%);
+	border-radius: 2px;
+	background: var(--wpsap-playlist-default-color);
+	transition: all 200ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.wpsap-playlist-item-track {
+	position: relative;
+	flex: 1 1 auto;
+	padding: 8px 8px 8px 0px;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 16px;
+	color: var(--wpsap-playlist-default-color);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.wpsap-playlist-item:hover {
+	background: var(--wpsap-playlist-hover-background);
+	box-shadow: inset 0 -1px 0 var(--playlist-hover-divider);
+}
+
+.wpsap-playlist-item:hover .wpsap-playlist-item-status-dot {
+	background: var(--wpsap-playlist-hover-color);
+}
+
+.wpsap-playlist-item:hover .wpsap-playlist-item-track {
+	color: var(--wpsap-playlist-hover-color);
+}
+
+.wpsap-playlist-item.wpsap-current {
+	background: var(--wpsap-playlist-current-background);
+	box-shadow: inset 0 -1px 0 var(--wpsap-playlist-current-divider);
+}
+
+.wpsap-playlist-item.wpsap-current .wpsap-playlist-item-status-dot {
+	background: var(--wpsap-playlist-current-color);
+}
+
+.wpsap-playlist-item.wpsap-current .wpsap-playlist-item-track {
+	color: var(--wpsap-playlist-current-color);
+}
+
+.wpsap-playlist-item-options {
+	position: relative;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	padding-right: 8px;
+}
+
+.wpsap-playlist-item .wpsap-player-button {
+	fill: var(--wpsap-playlist-default-color);
+	opacity: 0.5;
+}
+
+.wpsap-playlist-item:hover .wpsap-player-button {
+	fill: var(--wpsap-playlist-hover-color);
+}
+
+.wpsap-playlist-item.wpsap-current  .wpsap-player-button {
+	fill: var(--wpsap-playlist-current-color);
+}
+
+.wpsap-playlist-item .wpsap-player-button:hover {
+	opacity: 1;
+}
+
+.wpsap-scrollbar-wrapper {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	padding: 4px 0;
+	overflow: hidden;
+	background: var(--wpsap-playlist-scrollbar-track);
+}
+
+.wpsap-scrollbar-track-and-thumb {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+.wpsap-scrollbar-track {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	top: 0;
+	left: 0;
+}
+
+.wpsap-scrollbar-thumb {
+	position: absolute;
+	width: 4px;
+	min-height: 10px;
+	left: 4px;
+	top: 0;
+	background: var(--wpsap-playlist-scrollbar-thumb);
+}
+
+/* ANIMATIONS */
+
+/* LOADER */
+
+.wpsap-loader-dot {
+	width: 16px;
+	height: 16px;
+	border-radius: 50%;
+	background: var(--wpsap-player-loader-color);
+}
+
+.wpsap-player-initialization .wpsap-loader-dot,
+.wpsap-covers-loader .wpsap-loader-dot {
+	animation: wpsap-loader-dots-scale 1s cubic-bezier(0.85, 0, 0, 1) infinite;
+}
+
+.wpsap-player-loader .wpsap-loader-dot {
+	position: absolute;
+	width: 4px;
+	height: 4px;
+	top: 6px;
+	left: calc(0% - 4px);
+	border-radius: 4px;
+	animation: wpsap-loader-dots-sliding 1s cubic-bezier(.75, 0, 0.25, 1) infinite;
+}
+
+.wpsap-loader-dot:nth-child(1) {
+	animation-delay: 0ms;
+}
+
+.wpsap-loader-dot:nth-child(2) {
+	animation-delay: 100ms;
+}
+
+.wpsap-loader-dot:nth-child(3) {
+	animation-delay: 200ms;
+}
+
+.wpsap-playing .wpsap-playlist-item-status-bar {
+	animation: wpsap-status-bar-dots-playing 800ms cubic-bezier(0.85, 0, 0.15, 1) infinite;
+}
+
+.wpsap-playing .wpsap-playlist-item-status-bar:nth-child(1) {
+	--left: calc(50% - 6px);
+	animation-delay: 100ms;
+}
+
+.wpsap-playing .wpsap-playlist-item-status-bar:nth-child(2) {
+	--left: 50%;
+	animation-delay: 175ms;
+}
+
+.wpsap-playing .wpsap-playlist-item-status-bar:nth-child(3) {
+	--left: calc(50% + 6px);
+	animation-delay: 250ms;
+}
+
+.wpsap-loading .wpsap-playlist-item-status-bar {
+	animation: wpsap-status-bar-dots-loading 1s cubic-bezier(0.85, 0, 0, 1) infinite;
+}
+
+.wpsap-loading .wpsap-playlist-item-status-bar:nth-child(1) {
+	--left: calc(50% - 6px);
+	animation-delay: 100ms;
+}
+
+.wpsap-loading .wpsap-playlist-item-status-bar:nth-child(2) {
+	--left: 50%;
+	animation-delay: 200ms;
+}
+
+.wpsap-loading .wpsap-playlist-item-status-bar:nth-child(3) {
+	--left: calc(50% + 6px);
+	animation-delay: 300ms;
+}
+
+@keyframes wpsap-loader-dots-scale {
+	0%,	100% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(0.5);
+	}
+}
+
+@keyframes wpsap-loader-dots-sliding {
+	0% {
+		left: calc(0% - 4px);
+	}
+	50% {
+		width: 24px;
+	}
+	100% {
+		left: calc(100%);
+	}
+}
+
+@keyframes wpsap-status-bar-dots-playing {
+	0%, 100% {
+		height: 4px;
+	}
+	50% {
+		height: 16px;
+	}
+}
+
+@keyframes wpsap-status-bar-dots-loading {
+	0%, 100% {
+		transform: translate(-50%, -50%) scale(1);
+	}
+	50% {
+		transform: translate(-50%, -50%) scale(.5);
+	}
+}

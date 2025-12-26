@@ -1,0 +1,140 @@
+/* HORIZONTAL */
+
+.wpsap-error-wrapper.wpsap-horizontal-skin {
+	height: 144px;
+}
+
+.wpsap-horizontal-skin .wpsap-player-wrapper {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	grid-template-rows: 1fr;
+}
+
+.wpsap-horizontal-skin .wpsap-cover-wrapper {
+	height: 100%;
+}
+
+.wpsap-horizontal-skin .wpsap-player-body {
+	flex-wrap: nowrap;
+	justify-content: flex-start;
+}
+
+.wpsap-horizontal-skin .wpsap-playback-button {
+	order: 1;
+}
+
+.wpsap-horizontal-skin .wpsap-player-seek-bar {
+	order: 2;
+}
+
+.wpsap-horizontal-skin .wpsap-prev-button,
+.wpsap-horizontal-skin .wpsap-repeat-button,
+.wpsap-horizontal-skin .wpsap-next-button,
+.wpsap-horizontal-skin .wpsap-shuffle-button {
+	order: 3;
+}
+
+
+/* VERTICAL */
+
+.wpsap-error-wrapper.wpsap-vertical-skin {
+	height: 176px;
+}
+
+.wpsap-vertical-skin .wpsap-player-wrapper {
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-template-rows: auto 1fr;
+}
+
+.wpsap-vertical-skin .wpsap-cover-wrapper {
+	height: 100%;
+}
+
+.wpsap-vertical-skin .wpsap-player-body {
+	flex-wrap: wrap;
+	justify-content: space-between;
+}
+
+.wpsap-vertical-skin .wpsap-playback-button,
+.wpsap-vertical-skin .wpsap-prev-button,
+.wpsap-vertical-skin .wpsap-repeat-button,
+.wpsap-vertical-skin .wpsap-next-button,
+.wpsap-vertical-skin .wpsap-shuffle-button {
+	order: 1;
+}
+
+.wpsap-vertical-skin .wpsap-player-seek-bar {
+	order: 2;
+}
+
+/* ROUNDED */
+.wpsap-rounded-skin {
+	border-radius: 4px;
+	overflow: hidden;
+}
+
+.wpsap-rounded-skin .wpsap-player-button:focus-within {
+	border-radius: 1px;
+}
+
+.wpsap-rounded-skin .wpsap-player-seek-bar {
+	border-radius: 4px;
+}
+
+.wpsap-rounded-skin .wpsap-volume-bar {
+	border-radius: 2px;
+	overflow: hidden;
+}
+
+.wpsap-rounded-skin .wpsap-scrollbar-thumb {
+	border-radius: 2px;
+}
+
+.wpsap-skeleton-wrapper.wpsap-rounded-skin  .wpsap-player-current-track {
+	border-radius: 4px;
+}
+
+.wpsap-skeleton-wrapper.wpsap-rounded-skin  .wpsap-player-button {
+	border-radius: 4px;
+}
+
+/* RESPONSIVE */
+.wpsap-horizontal-skin {
+  container-type: inline-size;
+  container-name: medium;
+}
+
+@container medium (max-width: 436px) {
+
+	.wpsap-horizontal-skin .wpsap-player-body {
+		flex-wrap: wrap;
+		justify-content: space-between;
+	}
+
+	.wpsap-horizontal-skin .wpsap-playback-button,
+	.wpsap-horizontal-skin .wpsap-prev-button,
+	.wpsap-horizontal-skin .wpsap-repeat-button,
+	.wpsap-horizontal-skin .wpsap-next-button,
+	.wpsap-horizontal-skin .wpsap-shuffle-button {
+		order: 1;
+	}
+
+	.wpsap-horizontal-skin .wpsap-player-seek-bar {
+		order: 2;
+	}
+}
+
+@container medium (max-width: 373px) {
+
+	.wpsap-horizontal-skin .wpsap-player-wrapper {
+		display: grid;
+		grid-template-columns: 1fr;
+		grid-template-rows: auto 1fr;
+	}
+
+	.wpsap-vertical-skin .wpsap-cover-wrapper {
+		height: 100%;
+	}
+
+}
