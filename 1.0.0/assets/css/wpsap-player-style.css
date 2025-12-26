@@ -6,6 +6,24 @@ body {
 	padding: 0;
 }
 
+        .container {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+            gap: 0px;
+            align-items: start;
+        }
+
+        .left-block {
+            background: #667eea;
+            aspect-ratio: 1 / 1;
+            width: 100%;
+        }
+
+        .right-block {
+            background: red;
+            padding: 0px;
+        }
+        
 .wpsap-wrapper {
 	position: relative;
 	width: 100%;
@@ -106,7 +124,6 @@ body {
 .wpsap-player-wrapper {
 	position: relative;
 	width: 100%;
-	height: auto;
 	display: grid;
 	grid-template-columns: auto 1fr;
 	grid-template-rows: 1fr;
@@ -117,6 +134,7 @@ body {
 .wpsap-cover-wrapper {
 	position: relative;
 	aspect-ratio: 1 / 1;
+	width: 100%;
 	overflow: hidden;
 }
 

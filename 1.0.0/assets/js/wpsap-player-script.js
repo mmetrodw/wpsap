@@ -87,7 +87,7 @@ class WPSAP {
 			this.volumechange();
 			this.state.currentTrackIndex = 0;
 			if(this.settings.showPlaylist) {
-				this.handlePlaylistButtonButtonClick();
+				this.handlePlaylistButtonClick();
 			}
 		} catch (error) {
 			console.log(error);
@@ -126,7 +126,7 @@ class WPSAP {
 	}
 
 	async fetchPlaylist() {
-		const currentPlaylist = parseInt(this.playlistId);
+		const currentPlaylist = parseInt(this.playlistId, 10);
 
     if (!currentPlaylist) {
       throw {
@@ -292,7 +292,7 @@ class WPSAP {
 			this.uiElements.prevButton = this.createButton(
 				'prev',
 				this.uiElements.playerBody,
-				this.handlePrevButtonButtonClick
+				this.handlePrevButtonClick
 			);
 		}
 
@@ -301,7 +301,7 @@ class WPSAP {
 			this.uiElements.repeatButton = this.createButton(
 				'repeat',
 				this.uiElements.playerBody,
-				this.handleRepeatButtonButtonClick
+				this.handleRepeatButtonClick
 			);
 		}
 
@@ -310,7 +310,7 @@ class WPSAP {
 			this.uiElements.nextButton = this.createButton(
 				'next',
 				this.uiElements.playerBody,
-				this.handleNextButtonButtonClick
+				this.handleNextButtonClick
 			);
 		}
 		if(!isSingleAudio && showShuffleButton) {
@@ -318,7 +318,7 @@ class WPSAP {
 			this.uiElements.shuffleButton = this.createButton(
 				'shuffle',
 				this.uiElements.playerBody,
-				this.handleshuffleButtonButtonClick
+				this.handleShuffleButtonClick
 			);
 		}
 
@@ -337,7 +337,7 @@ class WPSAP {
 			this.uiElements.volumeButton = this.createButton(
 				'volume',
 				volumePlayer,
-				this.handleVolumeButtonButtonClick
+				this.handleVolumeButtonClick
 			);
 
 			// Volume Bar
@@ -357,7 +357,7 @@ class WPSAP {
 			this.uiElements.playlistButton = this.createButton(
 				'playlist',
 				this.uiElements.playerFooter,
-				this.handlePlaylistButtonButtonClick
+				this.handlePlaylistButtonClick
 			);
 		}
 
@@ -491,6 +491,8 @@ class WPSAP {
 		const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
 		svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
 		svg.setAttribute('version', '1.1');
+		svg.setAttribute('width', 16);
+		svg.setAttribute('height', 16);
 		svg.setAttribute('viewBox', '0 0 20 20');
 		svg.classList.add(`wpsap-${name}-button-icon`)
 
@@ -509,6 +511,7 @@ class WPSAP {
 
 	handlePlaybackButtonClick = () => {
 		console.log('playback');
+		WPSAP.pauseOthersPlayers(this.id);
 		if (this.audio.paused) {
 			this.audio.play();
 		} else {
@@ -516,23 +519,23 @@ class WPSAP {
 		}
 	}
 
-	handlePrevButtonButtonClick = () => {
+	handlePrevButtonClick = () => {
 		console.log('prev');
 	}
 
-	handleNextButtonButtonClick = () => {
+	handleNextButtonClick = () => {
 		console.log('next');
 	}
 
-	handleRepeatButtonButtonClick = () => {
+	handleRepeatButtonClick = () => {
 		console.log('repeat');
 	}
 
-	handleshuffleButtonButtonClick = () => {
+	handleShuffleButtonClick = () => {
 		console.log('shuffle');
 	}
 
-	handleVolumeButtonButtonClick = () => {
+	handleVolumeButtonClick = () => {
 		const { classUtils } = WPSAP_UTILS;
 		const { volumeButton } = this.uiElements;
 
@@ -540,7 +543,7 @@ class WPSAP {
 		classUtils.toggle(volumeButton, 'wpsap-active');
 	}
 
-	handlePlaylistButtonButtonClick = () => {
+	handlePlaylistButtonClick = () => {
 		const { classUtils } = WPSAP_UTILS;
 		const { playlist } = this;
 		const { playlistButton } = this.uiElements;
@@ -565,16 +568,7 @@ class WPSAP {
 	handlePlaylistItemClick = (index) => {
 		console.log('handlePlaylistItemClick', index);
 	}
-
-	play() {
-		WPSAP.pauseOthersPlayers(this.id);
-		this.audio.play();
-	}
-
-	pause() {
-		this.audio.pause();
-	}
-
+	
 	handleChangeTrack = () => {
 		const { classUtils } = WPSAP_UTILS;
 		const { audio, playlist } = this;
@@ -727,7 +721,7 @@ class WPSAP {
 		const { classUtils } = WPSAP_UTILS;
 		const { playlistItems, playbackButton } = this.uiElements;
 		// Remove the 'playing' class from playlist items
-		playlistItems && classUtils.remove(playlistItems, 'wpsap-playling');
+		playlistItems && classUtils.remove(playlistItems, 'wpsap-playing');
 		// Remove the 'active' class from the playback button
 		classUtils.remove(playbackButton, 'wpsap-active');
 		// Update the playback button icon to 'play'
@@ -759,7 +753,7 @@ class WPSAP {
 
 
 		// Add the 'playing' class to the current playlist item
-		playlistItems && classUtils.add(playlistItems, 'wpsap-playling');
+		playlistItems && classUtils.add(playlistItems, 'wpsap-playing');
 		// Add the 'active' class to the playback button
 		classUtils.add(playbackButton, 'wpsap-active');
 		// Update the playback button icon to 'pause'
